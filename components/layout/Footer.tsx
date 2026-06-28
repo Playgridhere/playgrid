@@ -10,7 +10,7 @@ export function Footer() {
       <div className="relative mx-auto max-w-[1340px] px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div className="flex flex-col gap-5">
-            <Logo />
+            <Logo className="h-9 self-start" />
             <p className="max-w-[34ch] text-[15px] leading-relaxed text-muted">
               Every sport. Every moment. One grid. Intelligent coverage and a
               community for fans who want more than the final score.
