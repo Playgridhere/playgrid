@@ -1,0 +1,8 @@
+{
+  "componentDir": "components/lumora",
+  "iconDir": "components/icons",
+  "aliases": {
+    "components": "@/components/lumora",
+    "icons": "@/components/icons"
+  }
+}
