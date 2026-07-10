@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/fx/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -163,30 +164,18 @@ function CommunityCard({ post, index }: { post: CommunityPost; index: number }) 
 
       {/* action row */}
       <div className="relative mt-5 flex items-center gap-2 border-t border-white/8 pt-4">
-        {post.type === "poll" ? (
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-[13px] font-medium text-paper transition-colors hover:bg-white/10"
-          >
-            <Icon name="ChartBar" size={15} />
-            Cast vote
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-[13px] font-medium text-paper transition-colors hover:bg-white/10"
-          >
-            <Icon name="ChatsCircle" size={15} />
-            Reply
-          </button>
-        )}
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium text-muted transition-colors hover:text-paper"
+        <Link
+          href={`/discussions/${post.slug}`}
+          className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5"
+          style={{ background: accent }}
         >
-          <Icon name="Pulse" size={15} />
-          React
-        </button>
+          <Icon name={post.type === "poll" ? "ChartBar" : "ChatsCircle"} size={15} weight="bold" />
+          Join Discussion
+        </Link>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+          <Icon name="Pulse" size={13} />
+          Earn +15 rep
+        </span>
         <span
           className="ml-auto flex h-8 w-8 translate-x-1.5 items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
           style={{ background: accent, color: "#0a0a0a" }}
@@ -214,7 +203,7 @@ export function Community() {
                   Where fans <span className="text-accent">settle it.</span>
                 </>
               }
-              description="Debate the matches that matter, vote on predictions before they close and share the analysis that holds up. Every sport, one room full of people who actually know the game."
+              description="Every poll opens into its own discussion — debate the question, back your side and vote before it closes. Earn reputation points for every argument and upvote, and climb the leaderboard."
             />
 
             <Reveal delay={0.15} className="mt-8">

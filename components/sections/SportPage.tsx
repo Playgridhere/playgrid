@@ -16,6 +16,7 @@ export function SportPage({ sport }: { sport: Sport }) {
   const reduce = useReducedMotion();
   const a = sport.accent;
   const others = SPORTS.filter((s) => s.slug !== sport.slug);
+  const isF1 = sport.slug === "formula-1";
 
   return (
     <div style={{ ["--sport" as string]: a }}>
@@ -91,9 +92,17 @@ export function SportPage({ sport }: { sport: Sport }) {
                 See the coverage
                 <Icon name="ArrowRight" size={18} weight="bold" />
               </Button>
-              <Button as="a" href="/#community" variant="secondary" size="lg">
-                Join the community
-              </Button>
+              {isF1 ? (
+                <Button as="a" href="/discussions/f1-two-stop-or-one-stop" variant="secondary" size="lg">
+                  Join PlayGrid F1
+                  <Icon name="ArrowUpRight" size={17} weight="bold" />
+                </Button>
+              ) : (
+                <span className="glass inline-flex h-[54px] items-center gap-2.5 rounded-full px-6 text-[15px] text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: a }} />
+                  Coming Soon on PlayGrid
+                </span>
+              )}
               <span className="ml-1 inline-flex items-center gap-2 text-[13px] text-muted">
                 <span className="live-dot h-2 w-2 rounded-full" style={{ background: a }} />
                 {sport.cadence}
@@ -116,6 +125,81 @@ export function SportPage({ sport }: { sport: Sport }) {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* introduction + community */}
+      <section className="border-b border-white/5 py-16 sm:py-20">
+        <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: a }} />
+                Introducing {sport.name}
+              </span>
+              <p className="mt-5 max-w-[52ch] text-pretty text-[19px] leading-relaxed text-paper/90 sm:text-[21px]">
+                {sport.intro}
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div className="glass relative overflow-hidden rounded-[22px] p-6 sm:p-7">
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-70"
+                  style={{ background: `radial-gradient(360px circle at 90% 0%, ${a}1f, transparent 60%)` }}
+                />
+                {isF1 ? (
+                  <div className="relative flex flex-col items-start">
+                    <span
+                      className="inline-flex items-center gap-2 rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em]"
+                      style={{ color: a, background: `${a}1a` }}
+                    >
+                      <span className="live-dot h-1.5 w-1.5 rounded-full" style={{ background: a }} />
+                      Community live
+                    </span>
+                    <h3 className="mt-4 font-display text-[22px] font-semibold text-paper">
+                      Join the PlayGrid F1 community
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                      Debate strategy, vote on the big calls and earn reputation with fans who
+                      live for race weekend.
+                    </p>
+                    <Button
+                      as="a"
+                      href="/discussions/f1-two-stop-or-one-stop"
+                      variant="primary"
+                      size="md"
+                      className="mt-6 !bg-[var(--sport)] !text-ink"
+                    >
+                      Join PlayGrid F1
+                      <Icon name="ArrowRight" size={16} weight="bold" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="relative flex flex-col items-start">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white/5 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: a }} />
+                      Coming soon
+                    </span>
+                    <h3 className="mt-4 font-display text-[22px] font-semibold text-paper">
+                      Coming Soon on PlayGrid
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                      The {sport.name} community is on its way. The F1 community is live
+                      now — jump in while we build the rest of the grid.
+                    </p>
+                    <Link
+                      href="/sports/formula-1"
+                      className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-paper transition-colors hover:text-[var(--sport)]"
+                    >
+                      Explore the live F1 community
+                      <Icon name="ArrowUpRight" size={15} weight="bold" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 

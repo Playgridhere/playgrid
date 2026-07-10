@@ -11,44 +11,33 @@ function SocialButton({ social, index }: { social: SocialType; index: number }) 
   const reduce = useReducedMotion();
 
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 18, scale: 0.9 }}
+    <motion.a
+      href={social.href}
+      aria-label={social.name}
+      initial={reduce ? false : { opacity: 0, y: 18, scale: 0.92 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.5, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      className="group flex w-[82px] flex-col items-center gap-2.5"
+      style={{ ["--brand" as string]: social.color }}
     >
-      <a
-        href={social.href}
-        aria-label={social.name}
-        className="group relative flex h-16 w-16 items-center justify-center rounded-full transition-all duration-300 ease-out hover:-translate-y-1 sm:h-[68px] sm:w-[68px]"
-        style={{ ["--brand" as string]: social.color }}
-      >
-        {/* glass base ring */}
+      <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.05] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[color:var(--brand)] group-hover:bg-white/[0.08]">
+        {/* colored glow on hover */}
         <span
-          className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md transition-all duration-300 group-hover:rotate-[8deg]"
+          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)",
+            boxShadow: `0 16px 40px -14px ${social.color}cc`,
+            background: `radial-gradient(circle at 50% 30%, ${social.color}22, transparent 70%)`,
           }}
         />
-        {/* colored glow + border on hover */}
-        <span
-          className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            boxShadow: `inset 0 0 0 1px ${social.color}99, 0 18px 44px -16px ${social.color}cc`,
-            background: `radial-gradient(circle at 50% 30%, ${social.color}24, transparent 70%)`,
-          }}
-        />
-        {/* ripple ring on hover */}
-        <span
-          className="pointer-events-none absolute inset-0 rounded-full border opacity-0 group-hover:animate-[ripple_0.9s_var(--ease-out-expo)]"
-          style={{ borderColor: `${social.color}80` }}
-        />
-        {/* icon */}
-        <span className="relative text-paper/80 transition-colors duration-300 group-hover:[color:var(--brand)]">
+        <span className="relative text-paper transition-colors duration-300 group-hover:[color:var(--brand)]">
           <Icon name={social.icon} size={26} />
         </span>
-      </a>
-    </motion.div>
+      </span>
+      <span className="text-[12.5px] font-medium text-muted transition-colors duration-300 group-hover:text-paper">
+        {social.name}
+      </span>
+    </motion.a>
   );
 }
 
@@ -71,10 +60,10 @@ export function Social() {
               Follow PlayGrid <span className="text-accent">everywhere.</span>
             </>
           }
-          description="Join thousands of sports fans across every platform."
+          description="Every platform we're on, one tap away. Join the conversation wherever you already scroll."
         />
 
-        <div className="mx-auto mt-14 flex max-w-[760px] flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <div className="mx-auto mt-14 flex max-w-[820px] flex-wrap items-start justify-center gap-x-5 gap-y-7 sm:gap-x-7">
           {SOCIALS.map((s, i) => (
             <SocialButton key={s.name} social={s} index={i} />
           ))}
@@ -85,7 +74,7 @@ export function Social() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 flex flex-col items-center gap-5"
+          className="mt-14 flex flex-col items-center gap-5"
         >
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
             And growing every day

@@ -21,6 +21,8 @@ export type Sport = {
   glyph: GlyphKey;
   image: string;
   tagline: string;
+  /** Short, friendly introduction to the sport and its PlayGrid home. */
+  intro: string;
   blurb: string;
   cadence: string;
   stats: { label: string; value: string }[];
@@ -38,6 +40,8 @@ export const SPORTS: Sport[] = [
     glyph: "f1",
     image: "/sports/formula-1.webp",
     tagline: "Tenths of a second, decided a continent away.",
+    intro:
+      "Formula 1 is where cutting-edge engineering meets edge-of-your-seat racing — 20 drivers, 10 teams and a title decided by tenths. This is the home base for the PlayGrid F1 community.",
     blurb:
       "Strategy calls, tyre deltas, qualifying pace and the politics of the paddock. PlayGrid follows every session from FP1 to the chequered flag.",
     cadence: "Every race weekend",
@@ -63,6 +67,8 @@ export const SPORTS: Sport[] = [
     glyph: "cricket",
     image: "/sports/cricket.webp",
     tagline: "Five days or five overs, every ball tells a story.",
+    intro:
+      "From five-day Tests to twenty-over sprints, cricket is a game of patience, nerve and momentum swings. Here's your introduction to how PlayGrid follows every format.",
     blurb:
       "Test match patience and T20 chaos, covered with the same depth. Powerplay maths, match-ups, pitch reports and selection debates.",
     cadence: "Across all formats",
@@ -88,6 +94,8 @@ export const SPORTS: Sport[] = [
     glyph: "football",
     image: "/sports/football.webp",
     tagline: "Pressing traps, set pieces and the transfer carousel.",
+    intro:
+      "The world's game, played out across leagues, cups and continents with a story on every matchday. Here's your way into how PlayGrid reads the beautiful game.",
     blurb:
       "Tactical previews, xG that means something, and the transfer stories before they break. Club football and internationals, end to end.",
     cadence: "Every matchday",
@@ -113,6 +121,8 @@ export const SPORTS: Sport[] = [
     glyph: "basketball",
     image: "/sports/basketball.webp",
     tagline: "Spacing, switches and the math of the modern offense.",
+    intro:
+      "Fast, tactical and relentlessly modern, basketball rewards spacing, IQ and clutch nerve. Here's how PlayGrid covers the game one possession at a time.",
     blurb:
       "Rotations, clutch splits and the analytics behind every possession. Regular season storylines straight through to the Finals.",
     cadence: "All season long",
@@ -138,6 +148,8 @@ export const SPORTS: Sport[] = [
     glyph: "tennis",
     image: "/sports/tennis.webp",
     tagline: "Surface to surface, the season never really stops.",
+    intro:
+      "One-on-one across hard, clay and grass, tennis is a season-long test of body and mind. Here's your introduction to the PlayGrid draw room.",
     blurb:
       "Draw analysis, serve patterns and the form lines that decide majors. Hard court, clay and grass, with the rivalries that carry them.",
     cadence: "Every Slam and tour stop",
@@ -163,6 +175,8 @@ export const SPORTS: Sport[] = [
     glyph: "flag",
     image: "/sports/nascar.webp",
     tagline: "Drafting, pit windows and the run to the playoffs.",
+    intro:
+      "Forty cars running inches apart at 200 mph — NASCAR is drafting, strategy and raw nerve. Here's how PlayGrid follows every stage and playoff cutline.",
     blurb:
       "Stage points, fuel strategy and the superspeedway chaos. Every short track and oval, with the playoff picture in focus.",
     cadence: "Every points race",
@@ -188,6 +202,8 @@ export const SPORTS: Sport[] = [
     glyph: "open-wheel",
     image: "/sports/indycar.webp",
     tagline: "Ovals, street circuits and the push-to-pass gamble.",
+    intro:
+      "Ovals, street circuits and road courses in a single championship — IndyCar asks more of a driver than any series in the world. Here's your introduction.",
     blurb:
       "Hybrid power deployment, the Month of May and the road-course craft. PlayGrid covers the most versatile drivers in motorsport.",
     cadence: "Every race weekend",
@@ -213,6 +229,8 @@ export const SPORTS: Sport[] = [
     glyph: "volleyball",
     image: "/sports/volleyball.webp",
     tagline: "Serve pressure, blocking walls and the perfect set.",
+    intro:
+      "Explosive, rhythmic and deeply tactical, volleyball turns on serve pressure and the perfect set. Here's how PlayGrid breaks down every rotation.",
     blurb:
       "Rotations, serve-receive systems and the swings that win sets. Indoor and the global club and national circuits.",
     cadence: "Through the season",
@@ -238,6 +256,8 @@ export const SPORTS: Sport[] = [
     glyph: "badminton",
     image: "/sports/badminton.webp",
     tagline: "Deception, defense and the fastest hitting in sport.",
+    intro:
+      "The fastest racquet sport on the planet, built on deception and lightning reflexes. Here's your introduction to PlayGrid's badminton coverage.",
     blurb:
       "Rally construction, net play and the conditioning behind three-game wars. Singles and doubles across the world tour.",
     cadence: "Across the tour",
@@ -263,6 +283,8 @@ export const SPORTS: Sport[] = [
     glyph: "hockey",
     image: "/sports/hockey.webp",
     tagline: "Forechecks, power plays and the goalie matchup.",
+    intro:
+      "Fast, physical and relentless, ice hockey lives on special teams and goaltending. Here's how PlayGrid follows the grind all the way to the playoffs.",
     blurb:
       "Line matching, special teams and the underlying numbers that explain the standings. Regular season through to the playoff grind.",
     cadence: "All season long",
@@ -288,6 +310,8 @@ export const SPORTS: Sport[] = [
     glyph: "baseball",
     image: "/sports/baseball.webp",
     tagline: "Match-ups, bullpen chess and the long summer grind.",
+    intro:
+      "A summer-long chess match of match-ups, bullpen calls and box scores. Here's your introduction to baseball on PlayGrid.",
     blurb:
       "Pitch mix, platoon splits and the analytics shaping every lineup card. From opening day through the pennant races.",
     cadence: "Every series",

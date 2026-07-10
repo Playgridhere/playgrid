@@ -1,12 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { HeroExplodeVideo } from "@/components/sections/HeroExplodeVideo";
+import { HeroGrid } from "@/components/sections/HeroGrid";
 
 const ParticleField = dynamic(() => import("@/components/fx/ParticleField"), {
   ssr: false,
@@ -23,19 +22,11 @@ const line = {
 
 export function Hero() {
   const reduce = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-  // On lg the section is tall and the inner is sticky (pinned), so progress 0->1
-  // spans ~1.8 viewports of scrolling — the hero holds while the cube explodes.
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end end"],
-  });
 
   return (
-    <section ref={heroRef} id="top" className="relative lg:h-[280vh]">
-      {/* bg-ink gives this sticky stacking context a dark base so the video's
-          mix-blend-screen has something to dissolve its black against */}
-      <div className="sticky top-0 flex min-h-[100dvh] items-center overflow-hidden bg-ink pb-16 pt-28 sm:pt-32 lg:h-[100dvh]">
+    <section id="top" className="relative">
+      {/* bg-ink gives the section a dark base for the glow layers */}
+      <div className="relative flex min-h-[100dvh] items-center overflow-hidden bg-ink pb-16 pt-28 sm:pt-32">
         {/* background layers */}
         <div className="accent-grid pointer-events-none absolute inset-0 opacity-50" />
         <div className="pointer-events-none absolute inset-0">
@@ -63,7 +54,7 @@ export function Hero() {
               Live coverage across 50+ sports
             </motion.span>
 
-            <h1 className="display text-[clamp(2.7rem,7vw,5.25rem)] text-paper">
+            <h1 className="display text-[clamp(3.1rem,8.6vw,6.75rem)] text-paper">
               {["Every Sport.", "Every Moment.", ""].map((t, i) => (
                 <motion.span
                   key={i}
@@ -117,36 +108,12 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* right: scroll-scrubbed explode video (assembled -> exploded on scroll) */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto hidden w-full max-w-[620px] lg:block"
-            aria-hidden
-          >
-            <div className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(circle_at_60%_45%,rgba(46,139,255,0.18),transparent_60%)] blur-2xl" />
-            <div className="relative aspect-[960/632] w-full">
-              <HeroExplodeVideo progress={scrollYProgress} />
-            </div>
-          </motion.div>
+          {/* right: living grid of live sport moments */}
+          <div className="relative mx-auto hidden w-full max-w-[560px] lg:block" aria-hidden>
+            <div className="pointer-events-none absolute -inset-10 -z-10 bg-[radial-gradient(circle_at_60%_45%,rgba(46,139,255,0.16),transparent_62%)] blur-2xl" />
+            <HeroGrid />
+          </div>
         </div>
-
-        {/* scroll cue + progress (fills as the hero scrubs) */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.3 }}
-          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
-        >
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted">Scroll</span>
-          <span className="relative h-12 w-[1.5px] overflow-hidden rounded-full bg-white/12">
-            <motion.span
-              className="absolute inset-x-0 top-0 h-full origin-top rounded-full bg-gradient-to-b from-accent to-accent/30"
-              style={{ scaleY: scrollYProgress }}
-            />
-          </span>
-        </motion.div>
       </div>
     </section>
   );

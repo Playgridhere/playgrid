@@ -50,6 +50,7 @@ export const MERCH: MerchItem[] = [
 ];
 
 export type CommunityPost = {
+  slug: string;
   type: "thread" | "poll" | "take";
   sport: string;
   accent: string;
@@ -60,6 +61,7 @@ export type CommunityPost = {
 
 export const COMMUNITY: CommunityPost[] = [
   {
+    slug: "f1-two-stop-or-one-stop",
     type: "poll",
     sport: "Formula 1",
     accent: "#FF3B3B",
@@ -71,6 +73,7 @@ export const COMMUNITY: CommunityPost[] = [
     ],
   },
   {
+    slug: "football-inverted-full-back",
     type: "thread",
     sport: "Football",
     accent: "#19E37D",
@@ -78,6 +81,7 @@ export const COMMUNITY: CommunityPost[] = [
     meta: "218 replies · 1.2K reactions",
   },
   {
+    slug: "basketball-spacing-vs-star-power",
     type: "take",
     sport: "Basketball",
     accent: "#FF9E1B",
@@ -85,6 +89,7 @@ export const COMMUNITY: CommunityPost[] = [
     meta: "Community take of the day",
   },
   {
+    slug: "cricket-bowling-all-rounder",
     type: "thread",
     sport: "Cricket",
     accent: "#3D6DFF",
