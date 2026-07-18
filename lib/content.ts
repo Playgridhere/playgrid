@@ -1,10 +1,11 @@
 // Central content for all landing sections. Numbers are editorial / illustrative.
 
 export const NAV_LINKS = [
-  { label: "Sports", href: "#sports" },
-  { label: "Community", href: "#community" },
-  { label: "About", href: "#about" },
-  { label: "Merch", href: "#merch" },
+  { label: "Sports", href: "/#sports" },
+  { label: "Blog", href: "/blog" },
+  { label: "Live", href: "/live" },
+  { label: "Community", href: "/#community" },
+  { label: "Merch", href: "/#merch" },
 ];
 
 export const STATS = [

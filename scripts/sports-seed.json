@@ -1,0 +1,13 @@
+[
+  { "slug": "formula-1", "name": "Formula 1", "category": "Motorsport", "accent": "#FF3B3B", "glyph": "f1", "image": "/sports/formula-1.webp", "tagline": "Tenths of a second, decided a continent away." },
+  { "slug": "cricket", "name": "Cricket", "category": "Bat & Ball", "accent": "#3D6DFF", "glyph": "cricket", "image": "/sports/cricket.webp", "tagline": "Five days or five overs, every ball tells a story." },
+  { "slug": "football", "name": "Football", "category": "The Beautiful Game", "accent": "#19E37D", "glyph": "football", "image": "/sports/football.webp", "tagline": "Pressing traps, set pieces and the transfer carousel." },
+  { "slug": "basketball", "name": "Basketball", "category": "Hardwood", "accent": "#FF9E1B", "glyph": "basketball", "image": "/sports/basketball.webp", "tagline": "Spacing, switches and the math of the modern offense." },
+  { "slug": "tennis", "name": "Tennis", "category": "Racquet", "accent": "#C6F84D", "glyph": "tennis", "image": "/sports/tennis.webp", "tagline": "Surface to surface, the season never really stops." },
+  { "slug": "nascar", "name": "NASCAR", "category": "Stock Car", "accent": "#FFD12E", "glyph": "flag", "image": "/sports/nascar.webp", "tagline": "Drafting, pit windows and the run to the playoffs." },
+  { "slug": "indycar", "name": "IndyCar", "category": "Open Wheel", "accent": "#1FD8E6", "glyph": "open-wheel", "image": "/sports/indycar.webp", "tagline": "Ovals, street circuits and the push-to-pass gamble." },
+  { "slug": "volleyball", "name": "Volleyball", "category": "Indoor", "accent": "#FF4F87", "glyph": "volleyball", "image": "/sports/volleyball.webp", "tagline": "Serve pressure, blocking walls and the perfect set." },
+  { "slug": "badminton", "name": "Badminton", "category": "Racquet", "accent": "#14E0B4", "glyph": "badminton", "image": "/sports/badminton.webp", "tagline": "Deception, defense and the fastest hitting in sport." },
+  { "slug": "hockey", "name": "Hockey", "category": "Ice", "accent": "#5AA8FF", "glyph": "hockey", "image": "/sports/hockey.webp", "tagline": "Forechecks, power plays and the goalie matchup." },
+  { "slug": "baseball", "name": "Baseball", "category": "Diamond", "accent": "#FF6A2C", "glyph": "baseball", "image": "/sports/baseball.webp", "tagline": "Match-ups, bullpen chess and the long summer grind." }
+]

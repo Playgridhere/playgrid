@@ -10,3 +10,6 @@ next-env.d.ts
 !.env.example
 npm-debug.log*
 .vercel
+
+# Generated content seed (imported into MongoDB; DB is the source of truth)
+/content

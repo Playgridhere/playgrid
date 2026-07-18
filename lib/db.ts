@@ -1,0 +1,29 @@
+import { MongoClient, type Db } from "mongodb";
+
+// Cached client promise so serverless invocations and dev HMR reuse one pool.
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB || "playgrid";
+
+declare global {
+  // eslint-disable-next-line no-var
+  var _pgMongoClient: Promise<MongoClient> | undefined;
+}
+
+let clientPromise: Promise<MongoClient> | undefined;
+
+function connect(): Promise<MongoClient> {
+  if (!uri) throw new Error("MONGODB_URI is not set");
+  if (process.env.NODE_ENV === "development") {
+    if (!global._pgMongoClient) {
+      global._pgMongoClient = new MongoClient(uri).connect();
+    }
+    return global._pgMongoClient;
+  }
+  if (!clientPromise) clientPromise = new MongoClient(uri).connect();
+  return clientPromise;
+}
+
+export async function getDb(): Promise<Db> {
+  const client = await connect();
+  return client.db(dbName);
+}
