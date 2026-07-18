@@ -1,12 +1,9 @@
 import { Nav } from "@/components/layout/Nav";
 import { Hero } from "@/components/sections/Hero";
 import { SportsGrid } from "@/components/sections/SportsGrid";
-import { About } from "@/components/sections/About";
-import { Coverage } from "@/components/sections/Coverage";
-import { Merch } from "@/components/sections/Merch";
 import { Community } from "@/components/sections/Community";
-import { Features } from "@/components/sections/Features";
-import { Social } from "@/components/sections/Social";
+import { About } from "@/components/sections/About";
+import { Merch } from "@/components/sections/Merch";
 import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
@@ -16,12 +13,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <SportsGrid />
-        <About />
-        <Coverage />
-        <Merch />
         <Community />
-        <Features />
-        <Social />
+        <About />
+        <Merch />
       </main>
       <Footer />
     </>

@@ -143,7 +143,7 @@ export function SportsGrid() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <a
-              href="#coverage"
+              href="#about"
               className="group accent-grid relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[20px] border border-white/8 bg-carbon-2 p-5 sm:aspect-[3/4]"
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(46,139,255,0.16),transparent_60%)]" />

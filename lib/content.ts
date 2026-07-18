@@ -2,10 +2,9 @@
 
 export const NAV_LINKS = [
   { label: "Sports", href: "#sports" },
-  { label: "About", href: "#about" },
-  { label: "Coverage", href: "#coverage" },
-  { label: "Merch", href: "#merch" },
   { label: "Community", href: "#community" },
+  { label: "About", href: "#about" },
+  { label: "Merch", href: "#merch" },
 ];
 
 export const STATS = [
@@ -143,8 +142,8 @@ export const FOOTER_LINKS = [
     heading: "Explore",
     links: [
       { label: "All Sports", href: "#sports" },
-      { label: "Coverage", href: "#coverage" },
       { label: "Community", href: "#community" },
+      { label: "About", href: "#about" },
       { label: "Predictions", href: "#community" },
     ],
   },
