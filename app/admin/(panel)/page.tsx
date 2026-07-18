@@ -6,7 +6,11 @@ import { Icon } from "@/components/ui/Icon";
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const counts = await dashboardCounts();
+  const counts = await dashboardCounts().catch(() => ({
+    blogs: { total: 0, published: 0, draft: 0 },
+    news: { total: 0 },
+    bySport: {} as Record<string, { blogs: number; news: number }>,
+  }));
 
   const tiles = [
     { label: "Total blogs", value: counts.blogs.total, accent: "#2e8bff" },

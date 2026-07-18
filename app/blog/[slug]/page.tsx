@@ -21,7 +21,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const blog = await getBlogBySlug(slug);
+  const blog = await getBlogBySlug(slug).catch(() => null);
   if (!blog) return {};
   return {
     title: blog.seo?.title || blog.title,
@@ -41,12 +41,12 @@ export default async function BlogArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const blog = await getBlogBySlug(slug);
+  const blog = await getBlogBySlug(slug).catch(() => null);
   if (!blog || blog.status !== "published") notFound();
 
   const sport = getSport(blog.sport);
   const accent = sport?.accent ?? "#2e8bff";
-  const related = await relatedBlogs(blog.sport, blog.slug, 3);
+  const related = await relatedBlogs(blog.sport, blog.slug, 3).catch(() => []);
 
   return (
     <div style={{ ["--sport" as string]: accent }}>

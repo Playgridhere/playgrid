@@ -18,10 +18,13 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const { items, total } = await listBlogs({
-    status: "published",
-    limit: 300,
-  });
+  let items: Awaited<ReturnType<typeof listBlogs>>["items"] = [];
+  let total = 0;
+  try {
+    ({ items, total } = await listBlogs({ status: "published", limit: 300 }));
+  } catch {
+    // DB unreachable — render the page shell with an empty state.
+  }
 
   return (
     <>

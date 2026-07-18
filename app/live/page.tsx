@@ -17,7 +17,13 @@ export const metadata: Metadata = {
 };
 
 export default async function LivePage() {
-  const { items, total } = await listNews({ limit: 60 });
+  let items: Awaited<ReturnType<typeof listNews>>["items"] = [];
+  let total = 0;
+  try {
+    ({ items, total } = await listNews({ limit: 60 }));
+  } catch {
+    // DB unreachable — render the feed shell with an empty state.
+  }
 
   return (
     <>
